@@ -1,0 +1,35 @@
+name: Deploy (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      environment: { type: string, required: true }
+      tag: { type: string, required: true }
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE_ARN }}", aws-region: eu-west-1 }
+      - uses: azure/setup-helm@v4
+      - name: Helm upgrade (atomic, rolls back on failure)
+        run: |
+          aws eks update-kubeconfig --name "nodaa-${{ inputs.environment }}"
+          VALUES="-f deploy/helm/nodaa/values.yaml"
+          EXTRA="deploy/helm/nodaa/values-${{ inputs.environment }}.yaml"
+          [ -f "$EXTRA" ] && VALUES="$VALUES -f $EXTRA"
+          helm upgrade --install nodaa deploy/helm/nodaa $VALUES \
+            --namespace nodaa --create-namespace --atomic --timeout 10m \
+            --set image.tag=${{ inputs.tag }} \
+            --set environment=${{ inputs.environment }} \
+            --set externalSecret.remoteKey=nodaa/${{ inputs.environment }}/app \
+            --set host=${{ vars.APP_HOST }}
+      - name: Smoke test
+        run: curl --fail --retry 5 --retry-delay 5 "https://${{ vars.APP_HOST }}/readyz"

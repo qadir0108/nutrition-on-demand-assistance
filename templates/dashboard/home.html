@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Programme performance</h1>
+<p class="muted">{{ start }} to {{ end }} · {{ sites|length }} site(s) · {{ active }} beneficiaries in treatment</p>
+<table>
+  <thead><tr><th>Programme</th><th>Admissions</th><th>Exits</th><th>Cure %</th><th>Death %</th><th>Default %</th><th>Sphere</th></tr></thead>
+  <tbody>
+  {% for i in indicators %}
+    <tr>
+      <td>{{ i.programme }}</td><td>{{ i.admissions }}</td><td>{{ i.exits }}</td>
+      <td>{{ i.cure_rate|default:"–" }}</td><td>{{ i.death_rate|default:"–" }}</td><td>{{ i.default_rate|default:"–" }}</td>
+      <td>{% if i.meets_sphere is None %}–{% elif i.meets_sphere %}<span class="ok">meets</span>{% else %}<span class="bad">below</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted">Sphere minimum standards: cure &gt; 75%, default &lt; 15%, death &lt; 10% (SAM) / 3% (MAM).</p>
+{% endblock %}

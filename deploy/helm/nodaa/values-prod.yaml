@@ -1,0 +1,9 @@
+environment: prod
+host: nodaa.example.org
+web:
+  replicas: 3
+  autoscaling: { minReplicas: 3, maxReplicas: 20, targetCPU: 65 }
+worker:
+  replicas: 2
+externalSecret:
+  remoteKey: nodaa/prod/app

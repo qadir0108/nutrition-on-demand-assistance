@@ -1,0 +1,36 @@
+{{- range $name, $cmd := dict "worker" "worker -l info" "beat" "beat -l info -s /tmp/celerybeat-schedule" }}
+{{- if or (eq $name "worker") $.Values.beat.enabled }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+  labels: {{- include "nodaa.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $name }}
+  annotations:
+    secret.reloader.stakater.com/reload: {{ $.Release.Name }}-app
+spec:
+  replicas: {{ if eq $name "beat" }}1{{ else }}{{ $.Values.worker.replicas }}{{ end }}
+  {{- if eq $name "beat" }}
+  strategy: { type: Recreate }   # never two schedulers at once
+  {{- end }}
+  selector:
+    matchLabels: { app.kubernetes.io/instance: {{ $.Release.Name }}, app.kubernetes.io/component: {{ $name }} }
+  template:
+    metadata:
+      labels: {{- include "nodaa.labels" $ | nindent 8 }}
+        app.kubernetes.io/component: {{ $name }}
+    spec:
+      serviceAccountName: {{ $.Release.Name }}
+      {{- include "nodaa.podSecurity" $ | nindent 6 }}
+      containers:
+        - name: {{ $name }}
+          image: {{ include "nodaa.image" $ }}
+          command: ["sh", "-c", "celery -A config {{ $cmd }}"]
+          {{- include "nodaa.containerSecurity" $ | nindent 10 }}
+          {{- include "nodaa.env" $ | nindent 10 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+          resources: {{- toYaml $.Values.worker.resources | nindent 12 }}
+      volumes: [{ name: tmp, emptyDir: {} }]
+{{- end }}
+{{- end }}

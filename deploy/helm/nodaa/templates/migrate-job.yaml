@@ -1,0 +1,23 @@
+# Runs before every install/upgrade; a failed migration aborts the release (helm --atomic).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate-{{ .Release.Revision }}
+  labels: {{- include "nodaa.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ .Release.Name }}
+      {{- include "nodaa.podSecurity" . | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "nodaa.image" . }}
+          command: ["python", "manage.py", "migrate", "--noinput"]
+          {{- include "nodaa.containerSecurity" . | nindent 10 }}
+          {{- include "nodaa.env" . | nindent 10 }}

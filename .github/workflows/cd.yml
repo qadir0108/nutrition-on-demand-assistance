@@ -1,0 +1,55 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  id-token: write   # OIDC to AWS: no long-lived keys in GitHub
+
+env:
+  AWS_REGION: eu-west-1
+  IMAGE: nodaa
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: echo "tag=${GITHUB_REF_NAME/\//-}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.AWS_CI_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - run: |
+          docker build -f docker/Dockerfile -t "${{ steps.ecr.outputs.registry }}/$IMAGE:${{ steps.meta.outputs.tag }}" .
+          docker push "${{ steps.ecr.outputs.registry }}/$IMAGE:${{ steps.meta.outputs.tag }}"
+
+  # Promotion: dev -> test run automatically; uat and prod wait for the reviewers set as
+  # GitHub environment protection rules. prod deploys only from a release tag.
+  dev:
+    needs: build
+    uses: ./.github/workflows/deploy.yml
+    with: { environment: dev, tag: "${{ needs.build.outputs.tag }}" }
+    secrets: inherit
+  test:
+    needs: [build, dev]
+    uses: ./.github/workflows/deploy.yml
+    with: { environment: test, tag: "${{ needs.build.outputs.tag }}" }
+    secrets: inherit
+  uat:
+    needs: [build, test]
+    uses: ./.github/workflows/deploy.yml
+    with: { environment: uat, tag: "${{ needs.build.outputs.tag }}" }
+    secrets: inherit
+  prod:
+    needs: [build, uat]
+    if: startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/deploy.yml
+    with: { environment: prod, tag: "${{ needs.build.outputs.tag }}" }
+    secrets: inherit

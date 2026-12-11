@@ -1,0 +1,63 @@
+site_name: Nutrition On-Demand Assistance
+site_description: Architecture, security, operations and delivery documentation for a reference CMAM platform.
+site_author: Kamran Qadir
+site_url: https://qadir0108.github.io/nutrition-on-demand-assistance/
+repo_url: https://github.com/qadir0108/nutrition-on-demand-assistance
+copyright: Kamran Qadir · <a href="https://kamranqadir.com">kamranqadir.com</a> · <a href="https://transynq.io">Transynq</a> · MIT licence · independent work, not affiliated with WFP
+theme:
+  name: material
+  palette:
+    primary: indigo
+  features: [navigation.sections, navigation.top, search.highlight, content.code.copy]
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - { name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+nav:
+  - Home: index.md
+  - Architecture:
+      - Overview (C4): architecture/overview.md
+      - Solution proposal: architecture/solution-proposal.md
+      - Data model: architecture/data-model.md
+      - Domain rules: architecture/domain-rules.md
+      - Offline sync: architecture/offline-sync.md
+      - API: architecture/api.md
+      - Integration: architecture/integration.md
+  - Decisions (ADRs):
+      - Index: adr/README.md
+      - 0001 Record decisions: adr/0001-record-architecture-decisions.md
+      - 0002 Modular monolith: adr/0002-django-drf-modular-monolith.md
+      - 0003 PostgreSQL: adr/0003-postgresql.md
+      - 0004 UUID keys: adr/0004-uuid-primary-keys.md
+      - 0005 Offline sync: adr/0005-offline-event-sourced-sync.md
+      - 0006 Site-scoped authorisation: adr/0006-site-scoped-authorisation.md
+      - 0007 Pseudonymisation: adr/0007-pseudonymise-identifiers-hmac.md
+      - 0008 Celery and Redis: adr/0008-celery-redis-background-jobs.md
+      - 0009 EKS, Helm, Terraform: adr/0009-kubernetes-eks-helm-terraform.md
+      - 0010 Twelve-factor config: adr/0010-twelve-factor-configuration.md
+      - 0011 Audit log: adr/0011-append-only-audit-log.md
+  - Security:
+      - Overview: security/overview.md
+      - Threat model: security/threat-model.md
+      - Data protection: security/data-protection.md
+  - Operations:
+      - Infrastructure: operations/infrastructure.md
+      - Environments: operations/environments.md
+      - CI/CD: operations/ci-cd.md
+      - Observability: operations/observability.md
+      - Runbooks: operations/runbooks.md
+      - Local development: operations/local-development.md
+  - Delivery:
+      - Scrum: delivery/scrum.md
+      - Backlog standards: delivery/backlog-standards.md
+      - Sample backlog: delivery/sample-backlog.md
+      - Estimation: delivery/estimation.md
+      - Git workflow: delivery/git-workflow.md
+      - Risk register: delivery/risk-register.md
+  - Quality:
+      - Testing strategy: quality/testing-strategy.md
+      - Non-functional requirements: quality/non-functional-requirements.md
+  - Glossary: glossary.md

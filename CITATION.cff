@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Nutrition On-Demand Assistance: a reference Django platform for CMAM with smartcards and offline sync"
+authors:
+  - family-names: Qadir
+    given-names: Kamran
+    website: "https://kamranqadir.com"
+license: MIT
+repository-code: "https://github.com/qadir0108/nutrition-on-demand-assistance"
+version: 0.1.0
+date-released: 2026-12-11
+keywords: [CMAM, malnutrition, humanitarian, Django, offline-first, smartcard, DHIS2]

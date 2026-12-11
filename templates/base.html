@@ -1,0 +1,21 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Nutrition On-Demand Assistance{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <header class="bar">
+    <strong>Nutrition On-Demand Assistance</strong>
+    {% if user.is_authenticated %}
+      <nav><a href="/api/docs/">API</a> <a href="/admin/">Admin</a>
+        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button>Sign out</button></form></nav>
+    {% endif %}
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Reference implementation by <a href="https://kamranqadir.com">Kamran Qadir</a> ·
+    <a href="https://transynq.io">Transynq</a> · MIT licence · not affiliated with WFP</footer>
+</body>
+</html>

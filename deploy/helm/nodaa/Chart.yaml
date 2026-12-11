@@ -1,0 +1,9 @@
+apiVersion: v2
+name: nodaa
+description: Nutrition On-Demand Assistance (Django API, Celery worker and beat)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: Kamran Qadir
+    url: https://kamranqadir.com
