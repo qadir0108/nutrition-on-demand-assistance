@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1.7
-FROM python:3.12-slim AS build
+FROM python:3.13-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 COPY requirements/base.txt requirements/base.txt
 RUN python -m venv /venv && /venv/bin/pip install -r requirements/base.txt
 
-FROM python:3.12-slim AS runtime
+FROM python:3.13-slim AS runtime
 LABEL org.opencontainers.image.title="nutrition-on-demand-assistance" \
       org.opencontainers.image.source="https://github.com/qadir0108/nutrition-on-demand-assistance" \
       org.opencontainers.image.licenses="MIT" \
