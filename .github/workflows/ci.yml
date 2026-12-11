@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: azure/setup-helm@v4
       - run: helm lint deploy/helm/nodaa && helm template t deploy/helm/nodaa > /dev/null
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
       - working-directory: deploy/terraform/aws
         run: terraform fmt -check -recursive && terraform init -backend=false && terraform validate
       - name: IaC misconfiguration scan
