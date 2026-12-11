@@ -8,7 +8,7 @@
   {% for i in indicators %}
     <tr>
       <td>{{ i.programme }}</td><td>{{ i.admissions }}</td><td>{{ i.exits }}</td>
-      <td>{{ i.cure_rate|default:"–" }}</td><td>{{ i.death_rate|default:"–" }}</td><td>{{ i.default_rate|default:"–" }}</td>
+      <td>{% if i.cure_rate is None %}–{% else %}{{ i.cure_rate }}{% endif %}</td><td>{% if i.death_rate is None %}–{% else %}{{ i.death_rate }}{% endif %}</td><td>{% if i.default_rate is None %}–{% else %}{{ i.default_rate }}{% endif %}</td>
       <td>{% if i.meets_sphere is None %}–{% elif i.meets_sphere %}<span class="ok">meets</span>{% else %}<span class="bad">below</span>{% endif %}</td>
     </tr>
   {% endfor %}

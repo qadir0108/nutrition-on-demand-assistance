@@ -5,7 +5,7 @@
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)](https://www.python.org/)
 [![Django 5.2](https://img.shields.io/badge/django-5.2%20LTS-0c4b33)](https://www.djangoproject.com/)
 
-**By [Kamran Qadir](https://kamranqadir.com), software, AI and data consultant and founder of [Transynq](https://transynq.io), a transport management platform.** See [social protection systems consulting](https://kamranqadir.com/consulting/public-sector/social-protection-systems) | [kamranqadir.com](https://kamranqadir.com) | [transynq.io](https://transynq.io)
+**By [Kamran Qadir](https://kamranqadir.com/), software, AI and data consultant at kamranqadir.com** · Founder of [Transynq](https://transynq.io) · See [social protection systems consulting](https://kamranqadir.com/consulting/public-sector/social-protection-systems) | [kamranqadir.com](https://kamranqadir.com) | [transynq.io](https://transynq.io)
 
 A reference Django platform for **conditional on-demand nutrition assistance**: treatment of acute malnutrition (CMAM) where each child or pregnant/breastfeeding woman holds a **smartcard**, field staff work **offline** on tablets, and every visit, ration and discharge is recorded once and reported to programme managers and national health systems (DHIS2).
 

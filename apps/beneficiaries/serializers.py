@@ -60,6 +60,10 @@ class SmartCardSerializer(serializers.ModelSerializer):
         model = SmartCard
         fields = ["id", "uid", "beneficiary", "status", "status_reason", "issued_at"]
         read_only_fields = ["status", "status_reason", "issued_at"]
+        # DRF 3.18 validates conditional unique constraints. Issuing a card deliberately
+        # replaces the active one (SmartCardViewSet.perform_create revokes it in the same
+        # transaction), so the "one active card" constraint is enforced by the database.
+        validators = []
 
 
 class CardStatusSerializer(serializers.Serializer):

@@ -2,7 +2,7 @@
 
 A reference Django platform for conditional on-demand nutrition assistance: community-based management of acute malnutrition (CMAM) with beneficiary smartcards, offline field work and reporting to national health information systems.
 
-It is independent work by [Kamran Qadir](https://kamranqadir.com), software, AI and data consultant and founder of [Transynq](https://transynq.io). It is modelled on the problem space of WFP's CODA as described in public sources, but it is **not affiliated with or endorsed by WFP** and contains no WFP code or data. Where WFP's internal standards are not public, the documents state the assumption made.
+By [Kamran Qadir](https://kamranqadir.com/), software, AI and data consultant at kamranqadir.com, and founder of [Transynq](https://transynq.io). It is independent work. It is modelled on the problem space of WFP's CODA as described in public sources, but it is **not affiliated with or endorsed by WFP** and contains no WFP code or data. Where WFP's internal standards are not public, the documents state the assumption made.
 
 ## How to read these documents
 
