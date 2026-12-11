@@ -12,7 +12,9 @@ LABEL org.opencontainers.image.title="nutrition-on-demand-assistance" \
       org.opencontainers.image.authors="Kamran Qadir <https://kamranqadir.com>"
 ENV PATH="/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     DJANGO_SETTINGS_MODULE=config.settings.prod
-RUN groupadd --system app && useradd --system --gid app --home /app app
+# Apply Debian security fixes released after the base image was built (Trivy gate).
+RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system app && useradd --system --gid app --home /app app
 COPY --from=build /venv /venv
 WORKDIR /app
 COPY --chown=app:app . .
