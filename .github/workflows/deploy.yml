@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE_ARN }}", aws-region: eu-west-1 }
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
       - name: Helm upgrade (atomic, rolls back on failure)
         run: |
           aws eks update-kubeconfig --name "nodaa-${{ inputs.environment }}"

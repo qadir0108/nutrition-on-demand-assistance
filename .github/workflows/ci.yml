@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
       - run: helm lint deploy/helm/nodaa && helm template t deploy/helm/nodaa > /dev/null
       - uses: hashicorp/setup-terraform@v3
       - working-directory: deploy/terraform/aws
