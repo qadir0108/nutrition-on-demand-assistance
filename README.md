@@ -108,7 +108,7 @@ Browse with `mkdocs serve`, or on GitHub:
 
 Kamran Qadir is a software architect and consultant with 20 years in software, including the World Bank-supported **Benazir Income Support Programme** (cash transfer and Waseela-e-Taleem conditional cash transfer systems, 2012–2016) and **WFP** in Islamabad (2016–2017). He founded [Transynq](https://transynq.io), a transport management platform running in production on Azure.
 
-[kamranqadir.com](https://kamranqadir.com) · [Book a call](https://calendly.com/qadir0108/consult) · [LinkedIn](https://www.linkedin.com/in/kamranqadir)
+[kamranqadir.com](https://kamranqadir.com) · [Book a call](https://calendly.com/kamranqadir/30min) · [LinkedIn](https://www.linkedin.com/in/kamranqadir)
 
 ---
 
